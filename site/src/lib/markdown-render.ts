@@ -14,6 +14,8 @@ function ensurePurifyHook(): void {
     if (node.tagName === 'INPUT' && node.getAttribute('type') === 'checkbox') {
       node.setAttribute('aria-label', node.hasAttribute('checked') ? 'Task done' : 'Task not done');
     }
+    // Scrollable code blocks must be keyboard reachable (axe scrollable-region-focusable).
+    if (node.tagName === 'PRE') node.setAttribute('tabindex', '0');
     if (node.tagName === 'A' && node.getAttribute('href')?.startsWith('http')) {
       node.setAttribute('target', '_blank');
       node.setAttribute('rel', 'noopener noreferrer');

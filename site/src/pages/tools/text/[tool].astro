@@ -1,0 +1,30 @@
+---
+import ToolPage from '@chirag127/oriz-shell/ToolPage.astro';
+import { ToolIsland } from '~/islands/ToolIsland';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { TEXT_TOOLS, getTool, relatedTools, toolHref } from '~/lib/registry';
+
+export function getStaticPaths() {
+  return TEXT_TOOLS.map((t) => ({ params: { tool: t.slug } }));
+}
+const { tool: slug } = Astro.params;
+const tool = getTool(slug as string)!;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: tool.name,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Web',
+    url: new URL(toolHref(tool.slug), 'https://oriz.in').href,
+    description: tool.description,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+];
+---
+
+<BaseLayout title={tool.title} description={tool.description} jsonLd={jsonLd} breadcrumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Text', href: '/tools/text/' }, { label: tool.name, href: toolHref(tool.slug) }]}>
+  <ToolPage name={tool.name} tagline={tool.tagline} steps={tool.steps} faqs={tool.faqs} related={relatedTools(tool.slug)}>
+    <ToolIsland slug={tool.slug} client:load />
+  </ToolPage>
+</BaseLayout>

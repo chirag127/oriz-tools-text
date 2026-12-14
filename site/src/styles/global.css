@@ -1,0 +1,17 @@
+@import '@chirag127/oriz-design/globals.css';
+@source '../../node_modules/@chirag127/oriz-shell/src';
+
+html { font-size: 18px; }
+body { font-family: var(--font-sans); line-height: 1.6; }
+code, kbd, samp { font-family: var(--font-mono); }
+.md-preview h1 { font-size: 1.6rem; font-weight: 700; margin: 1rem 0 .5rem; }
+.md-preview h2 { font-size: 1.3rem; font-weight: 600; margin: 1rem 0 .5rem; }
+.md-preview h3 { font-size: 1.1rem; font-weight: 600; margin: .75rem 0 .5rem; }
+.md-preview p, .md-preview ul, .md-preview ol, .md-preview pre, .md-preview table, .md-preview blockquote { margin: .5rem 0; }
+.md-preview ul { list-style: disc; padding-left: 1.5rem; }
+.md-preview ol { list-style: decimal; padding-left: 1.5rem; }
+.md-preview pre { background: var(--muted); padding: .75rem; border-radius: .5rem; overflow-x: auto; }
+.md-preview code { font-family: var(--font-mono); font-size: .9em; }
+.md-preview blockquote { border-left: 3px solid var(--border); padding-left: .75rem; color: var(--muted-foreground); }
+.md-preview th, .md-preview td { border: 1px solid var(--border); padding: .35rem .6rem; text-align: left; }
+.md-preview a { text-decoration: underline; }

@@ -1,4 +1,9 @@
 import { CaseConverterTool } from './CaseConverterTool';
+import { FancyTextTool } from './FancyTextTool';
+import { LanguageDetectorTool } from './LanguageDetectorTool';
+import { SlugGeneratorTool } from './SlugGeneratorTool';
+import { TextCleanerTool } from './TextCleanerTool';
+import { UnicodeInspectorTool } from './UnicodeInspectorTool';
 import { FindReplaceTool } from './FindReplaceTool';
 import { LineToolsTool } from './LineToolsTool';
 import { LoremTool } from './LoremTool';
@@ -20,6 +25,11 @@ const ISLANDS: Record<string, () => React.JSX.Element> = {
   'find-replace': FindReplaceTool,
   'lorem-ipsum': LoremTool,
   'name-generator': NameGeneratorTool,
+  'language-detector': LanguageDetectorTool,
+  'unicode-inspector': UnicodeInspectorTool,
+  'text-cleaner': TextCleanerTool,
+  'slug-generator': SlugGeneratorTool,
+  'fancy-text': FancyTextTool,
 };
 
 export function ToolIsland({ slug }: { slug: string }) {

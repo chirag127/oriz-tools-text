@@ -319,6 +319,34 @@ export function slugify(input: string, opts: SlugOptions = {}): string {
   return out;
 }
 
+/** Slugify each line on its own. */
+export const slugifyLines = (input: string, opts: SlugOptions = {}): string =>
+  input
+    .split(/\r?\n/)
+    .map((line) => slugify(line, opts))
+    .join('\n');
+
+export interface CleanOptions {
+  readonly stripHtml?: boolean;
+  readonly plainPunctuation?: boolean;
+  readonly unwrap?: boolean;
+  readonly collapse?: boolean;
+  readonly trim?: boolean;
+  readonly removeBlank?: boolean;
+}
+
+/** Apply the text cleaner rules in a fixed order. */
+export function cleanText(input: string, opts: CleanOptions): string {
+  let out = input;
+  if (opts.stripHtml) out = stripHtml(out);
+  if (opts.plainPunctuation) out = plainPunctuation(out);
+  if (opts.unwrap) out = unwrapLines(out);
+  if (opts.collapse) out = collapseSpaces(out);
+  if (opts.trim) out = trimLines(out);
+  if (opts.removeBlank) out = removeBlankLines(out);
+  return out;
+}
+
 // --- find and replace ---
 
 export interface ReplaceOptions {

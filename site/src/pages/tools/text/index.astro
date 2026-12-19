@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import { TEXT_TOOLS, toolHref } from '~/lib/registry';
+import { EXTERNAL_TOOLS, TEXT_TOOLS, toolHref } from '~/lib/registry';
 ---
 
 <BaseLayout title="Text tools: free online, no signup" description="Word counter, case converter, text diff, Markdown editor, readability score and more. Free text tools that run in your browser." breadcrumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Text', href: '/tools/text/' }]}>
@@ -12,6 +12,17 @@ import { TEXT_TOOLS, toolHref } from '~/lib/registry';
     {TEXT_TOOLS.map((t) => (
       <li>
         <a href={toolHref(t.slug)} class="flex h-full flex-col gap-1 rounded-lg border p-4 transition-colors hover:bg-muted">
+          <span class="font-semibold">{t.name}</span>
+          <span class="text-sm text-muted-foreground">{t.tagline}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <h2 class="mt-10 text-xl font-semibold">More text tools</h2>
+  <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+    {EXTERNAL_TOOLS.map((t) => (
+      <li>
+        <a href={t.href} class="flex h-full flex-col gap-1 rounded-lg border p-4 transition-colors hover:bg-muted">
           <span class="font-semibold">{t.name}</span>
           <span class="text-sm text-muted-foreground">{t.tagline}</span>
         </a>

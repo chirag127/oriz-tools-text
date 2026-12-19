@@ -228,9 +228,9 @@ describe('name generator', () => {
 });
 
 describe('registry', () => {
-  it('has the ten planned tools with unique slugs', () => {
-    expect(TEXT_TOOLS).toHaveLength(10);
-    expect(new Set(TEXT_TOOLS.map(t => t.slug)).size).toBe(10);
+  it('has the fifteen planned tools with unique slugs', () => {
+    expect(TEXT_TOOLS).toHaveLength(15);
+    expect(new Set(TEXT_TOOLS.map(t => t.slug)).size).toBe(15);
   });
   it('has 3 to 5 steps and 4 to 6 FAQs for each tool', () => {
     for (const t of TEXT_TOOLS) {

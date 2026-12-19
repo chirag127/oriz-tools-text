@@ -205,6 +205,110 @@ export const TEXT_TOOLS: readonly TextTool[] = [
     ],
     related: ['lorem-ipsum', 'case-converter', 'transliterate'],
   },
+  {
+    slug: 'language-detector',
+    name: 'Language detector',
+    tagline: 'Find out which language a text is written in, including Hindi, Tamil and Bengali.',
+    title: 'Language Detector: identify any text, offline',
+    description: 'Detect the language of any text with franc, an offline detector. Works for English, Hindi, Tamil, Bengali, Spanish and many more. Runs in your browser.',
+    steps: [
+      { title: 'Paste your text', text: 'Use at least one full sentence for a good result.' },
+      { title: 'Read the guesses', text: 'The top five languages are listed with a score.' },
+      { title: 'Try a sample', text: 'Press a sample button to see how it works.' },
+    ],
+    faqs: [
+      { question: 'How does it detect the language?', answer: 'It uses franc-min, which compares letter patterns in your text with patterns from many languages.' },
+      { question: 'Why is short text wrong sometimes?', answer: 'Short text has few patterns to compare. Use 10 or more characters, and a full sentence if you can.' },
+      { question: 'What do the codes mean?', answer: 'They are ISO 639 language codes, such as en and eng for English.' },
+      PRIVACY_FAQ,
+    ],
+    related: ['transliterate', 'unicode-inspector', 'word-counter'],
+  },
+  {
+    slug: 'unicode-inspector',
+    name: 'Unicode inspector',
+    tagline: 'See code points, UTF-8 bytes and escapes for each character, and find hidden characters.',
+    title: 'Unicode Inspector: code points and hidden characters',
+    description: 'Inspect each character: Unicode code point, decimal value, UTF-8 bytes, HTML entity and JavaScript escape. Finds zero-width and other hidden characters.',
+    steps: [
+      { title: 'Paste your text', text: 'Type or paste the text you want to check.' },
+      { title: 'Read the table', text: 'Each row shows one character and its codes.' },
+      { title: 'Find hidden characters', text: 'Hidden characters are marked in red and counted.' },
+    ],
+    faqs: [
+      { question: 'What is a hidden character?', answer: 'A character you cannot see, such as a zero-width space or a format control character.' },
+      { question: 'Why does one emoji show one row?', answer: 'The table lists code points, so an emoji with one code point is one row.' },
+      { question: 'How many characters are shown?', answer: 'The first 200 code points.' },
+      PRIVACY_FAQ,
+    ],
+    related: ['text-cleaner', 'fancy-text', 'language-detector'],
+  },
+  {
+    slug: 'text-cleaner',
+    name: 'Text cleaner',
+    tagline: 'Clean text from PDFs and web pages: strip HTML, fix spaces, join broken lines.',
+    title: 'Text Cleaner: remove extra spaces and line breaks',
+    description: 'Clean messy text. Strip HTML tags, use plain quotes, remove hidden characters, join broken PDF lines, collapse spaces and remove blank lines. Free and private.',
+    steps: [
+      { title: 'Paste messy text', text: 'Paste text from a PDF, web page or email.' },
+      { title: 'Pick the rules', text: 'Turn each clean-up rule on or off.' },
+      { title: 'Copy the result', text: 'Copy the cleaned text or download it.' },
+    ],
+    faqs: [
+      { question: 'What does join broken PDF lines do?', answer: 'It joins lines that were split inside a paragraph, and keeps blank lines between paragraphs.' },
+      { question: 'What are plain punctuation changes?', answer: 'Curly quotes and long dashes become plain ones, and hidden characters are removed.' },
+      { question: 'Is the HTML run?', answer: 'No. Tags are removed as text. Nothing is run.' },
+      PRIVACY_FAQ,
+    ],
+    related: ['lines', 'find-replace', 'unicode-inspector'],
+  },
+  {
+    slug: 'slug-generator',
+    name: 'Slug generator',
+    tagline: 'Turn titles into clean URL slugs, one per line.',
+    title: 'Slug Generator: make URL slugs from titles',
+    description: 'Make URL slugs from titles. Removes accents, turns & into "and", and lets you pick the separator and maximum length. Free and private.',
+    steps: [
+      { title: 'Paste titles', text: 'Put one title on each line.' },
+      { title: 'Set options', text: 'Choose a separator, a maximum length and lower case.' },
+      { title: 'Copy the slugs', text: 'Copy or download the slugs.' },
+    ],
+    faqs: [
+      { question: 'What happens to accents?', answer: 'Accents are removed, so "Café" becomes "cafe".' },
+      { question: 'Does it cut words in half?', answer: 'No. When a slug is too long it is cut at the last separator.' },
+      { question: 'Which characters are kept?', answer: 'Only the letters a to z, digits and the separator.' },
+      PRIVACY_FAQ,
+    ],
+    related: ['case-converter', 'text-cleaner', 'word-counter'],
+  },
+  {
+    slug: 'fancy-text',
+    name: 'Fancy text generator',
+    tagline: 'Make bold, italic, script and other styled letters to copy and paste.',
+    title: 'Fancy Text Generator: bold, italic, script fonts',
+    description: 'Turn text into styled Unicode letters such as bold, italic, script and double-struck. Also reverse letters or word order. Copy with one click.',
+    steps: [
+      { title: 'Type your text', text: 'Short text works best.' },
+      { title: 'Pick a style', text: 'Every style is shown at once.' },
+      { title: 'Copy it', text: 'Press the copy button next to the style you like.' },
+    ],
+    faqs: [
+      { question: 'Are these real fonts?', answer: 'No. They are special Unicode letters, so they work where fonts cannot be changed.' },
+      { question: 'Are they accessible?', answer: 'Not always. Screen readers may read them wrong, so use them only for short decoration.' },
+      { question: 'Why do some letters look plain?', answer: 'Some styles have no Unicode version of every letter or digit, so the plain one is kept.' },
+      PRIVACY_FAQ,
+    ],
+    related: ['case-converter', 'unicode-inspector', 'slug-generator'],
+  },
+];
+
+/** Related tools hosted in other ORIZ sections, linked from the text hub. */
+export const EXTERNAL_TOOLS: readonly { name: string; tagline: string; href: string }[] = [
+  {
+    name: 'Text to speech',
+    tagline: 'Read text aloud with your device voices. Set rate and pitch. Runs in your browser.',
+    href: '/tools/media/tts/',
+  },
 ];
 
 export const getTool = (slug: string): TextTool | undefined => TEXT_TOOLS.find((t) => t.slug === slug);

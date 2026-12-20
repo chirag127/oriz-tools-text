@@ -1,21 +1,38 @@
 ---
 import '~/styles/global.css';
-import Base from '@chirag127/oriz-shell/BaseLayout.astro';
-import Footer from '@chirag127/oriz-shell/Footer.astro';
-import Header from '@chirag127/oriz-shell/Header.astro';
-import { TEXT_TOOLS, toolHref } from '../lib/registry';
+import PageFrame from '@chirag127/oriz-shell/PageFrame.astro';
+import { EXTERNAL_TOOLS, TEXT_TOOLS, TOOL_GROUPS, groupTools, toolHref } from '../lib/registry';
 
 interface Props { title: string; description: string; jsonLd?: Record<string, unknown>[]; breadcrumbs?: { label: string; href: string }[] }
 const { title, description, jsonLd = [], breadcrumbs = [] } = Astro.props;
-const nav = [
-  { label: 'Tools', href: '/tools/' },
-  { label: 'Text tools', href: '/tools/text/' },
+const name = 'Oriz Text Tools';
+// Header: section home only; the text tools are in the sidebar, everything else under "More tools".
+const nav = [{ label: 'Text tools', href: '/tools/text/' }];
+const more = [
+  { label: 'All Oriz tools', href: '/tools/' },
+  ...EXTERNAL_TOOLS.map((t) => ({ label: t.name, href: t.href })),
 ];
+const sidebar = {
+  label: 'Text tools',
+  items: [{ label: 'All text tools', href: '/tools/text/' }],
+  groups: [
+    ...TOOL_GROUPS.map((g) => ({ label: g.label, items: groupTools(g.slugs).map((t) => ({ label: t.name, href: toolHref(t.slug) })) })),
+    { label: 'Other sections', items: EXTERNAL_TOOLS.map((t) => ({ label: t.name, href: t.href })) },
+  ],
+};
 const tools = TEXT_TOOLS.map((t) => ({ label: t.name, href: toolHref(t.slug) }));
 ---
 
-<Base title={title} description={description} siteName="ORIZ Text Tools" siteUrl="https://oriz.in" jsonLd={jsonLd} breadcrumbs={breadcrumbs}>
-  <Header slot="header" name="ORIZ Text Tools" homeHref="/tools/text/" section="Text tools" nav={nav} tools={tools} />
+<PageFrame
+  title={title}
+  description={description}
+  siteName={name}
+  siteUrl="https://oriz.in"
+  jsonLd={jsonLd}
+  breadcrumbs={breadcrumbs}
+  header={{ name, homeHref: '/tools/text/', section: 'Text tools', nav, tools: more }}
+  sidebar={sidebar}
+  footer={{ name, blurb: 'Free text tools that run in your browser.', sectionTitle: 'Links', links: [...nav, ...more], toolsTitle: 'Text tools', tools, credit: 'Your text stays on your device.' }}
+>
   <slot />
-  <Footer slot="footer" name="ORIZ Text Tools" blurb="Free text tools that run in your browser." sectionTitle="Tools" links={nav} toolsTitle="Text tools" tools={tools} more={[]} credit="Your text stays on your device." />
-</Base>
+</PageFrame>

@@ -311,7 +311,22 @@ export const EXTERNAL_TOOLS: readonly { name: string; tagline: string; href: str
   },
 ];
 
+/** Sidebar and home page groups. Every text tool is in exactly one group. */
+export const TOOL_GROUPS: readonly { label: string; slugs: readonly string[] }[] = [
+  { label: 'Count and check', slugs: ['word-counter', 'readability', 'language-detector', 'unicode-inspector'] },
+  { label: 'Convert', slugs: ['case-converter', 'transliterate', 'slug-generator', 'fancy-text'] },
+  { label: 'Edit and compare', slugs: ['diff', 'find-replace', 'lines', 'text-cleaner', 'markdown-editor'] },
+  { label: 'Generate', slugs: ['lorem-ipsum', 'name-generator'] },
+];
+
 export const getTool = (slug: string): TextTool | undefined => TEXT_TOOLS.find((t) => t.slug === slug);
+
+/** Tools of one group, in group order. */
+export const groupTools = (slugs: readonly string[]): TextTool[] =>
+  slugs.flatMap((s) => {
+    const t = getTool(s);
+    return t ? [t] : [];
+  });
 
 export const toolHref = (slug: string): string => `/tools/text/${slug}/`;
 

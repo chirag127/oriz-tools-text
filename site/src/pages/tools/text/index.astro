@@ -1,6 +1,9 @@
 ---
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import { EXTERNAL_TOOLS, TEXT_TOOLS, toolHref } from '~/lib/registry';
+import { EXTERNAL_TOOLS, TOOL_GROUPS, groupTools, toolHref } from '~/lib/registry';
+
+const card = (t: { name: string; tagline: string; href: string }) => ({ title: t.name, href: t.href, description: t.tagline, arrow: true });
 ---
 
 <BaseLayout title="Text tools: free online, no signup" description="Word counter, case converter, text diff, Markdown editor, readability score and more. Free text tools that run in your browser." breadcrumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Text', href: '/tools/text/' }]}>
@@ -8,25 +11,16 @@ import { EXTERNAL_TOOLS, TEXT_TOOLS, toolHref } from '~/lib/registry';
     <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Text tools</h1>
     <p class="text-lg text-muted-foreground">Free text tools that run in your browser. Your text never leaves your device.</p>
   </div>
-  <ul class="mt-6 grid gap-4 sm:grid-cols-2">
-    {TEXT_TOOLS.map((t) => (
-      <li>
-        <a href={toolHref(t.slug)} class="flex h-full flex-col gap-1 rounded-lg border p-4 transition-colors hover:bg-muted">
-          <span class="font-semibold">{t.name}</span>
-          <span class="text-sm text-muted-foreground">{t.tagline}</span>
-        </a>
-      </li>
-    ))}
-  </ul>
-  <h2 class="mt-10 text-xl font-semibold">More text tools</h2>
-  <ul class="mt-4 grid gap-4 sm:grid-cols-2">
-    {EXTERNAL_TOOLS.map((t) => (
-      <li>
-        <a href={t.href} class="flex h-full flex-col gap-1 rounded-lg border p-4 transition-colors hover:bg-muted">
-          <span class="font-semibold">{t.name}</span>
-          <span class="text-sm text-muted-foreground">{t.tagline}</span>
-        </a>
-      </li>
-    ))}
-  </ul>
+  {
+    TOOL_GROUPS.map((g) => (
+      <section class="mt-10">
+        <h2 class="mb-4 text-xl font-semibold">{g.label}</h2>
+        <CardGrid label={g.label} items={groupTools(g.slugs).map((t) => card({ ...t, href: toolHref(t.slug) }))} />
+      </section>
+    ))
+  }
+  <section class="mt-10">
+    <h2 class="mb-4 text-xl font-semibold">More text tools</h2>
+    <CardGrid label="More text tools" items={EXTERNAL_TOOLS.map(card)} />
+  </section>
 </BaseLayout>

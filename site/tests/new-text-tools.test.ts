@@ -84,6 +84,8 @@ describe('registry for new tools', () => {
   });
   it('links text to speech instead of a copy', () => {
     expect(getTool('text-to-speech')).toBeUndefined();
-    expect(EXTERNAL_TOOLS.map((t) => t.href)).toContain('/tools/media/tts/');
+    // The live text-to-speech page is in the audio tools (/tools/media/tts/ returns 404).
+    expect(EXTERNAL_TOOLS.map((t) => t.href)).toContain('/tools/audio/text-to-speech/');
+    expect(EXTERNAL_TOOLS.map((t) => t.href)).not.toContain('/tools/media/tts/');
   });
 });

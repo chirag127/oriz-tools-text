@@ -307,7 +307,7 @@ export const EXTERNAL_TOOLS: readonly { name: string; tagline: string; href: str
   {
     name: 'Text to speech',
     tagline: 'Read text aloud with your device voices. Set rate and pitch. Runs in your browser.',
-    href: '/tools/media/tts/',
+    href: '/tools/audio/text-to-speech/',
   },
 ];
 
